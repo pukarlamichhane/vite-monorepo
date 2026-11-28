@@ -11,4 +11,17 @@ export default defineConfig({
       "@": resolve(import.meta.dirname, "./src"),
     },
   },
+  server: {
+    proxy: {
+      "/api": {
+        target: "http://localhost:4010",
+        changeOrigin: true,
+      },
+      "/socket.io": {
+        target: "http://localhost:4010",
+        changeOrigin: true,
+        ws: true,
+      },
+    },
+  },
 })

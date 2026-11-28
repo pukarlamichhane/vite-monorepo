@@ -1,0 +1,159 @@
+{
+  "realm": "loglens",
+  "displayName": "LogLens Security Cloud",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "accessTokenLifespan": 3600,
+  "ssoSessionIdleTimeout": 28800,
+  "ssoSessionMaxLifespan": 43200,
+  "roles": {
+    "realm": [
+      { "name": "super_admin", "description": "Full platform and SOAR access" },
+      { "name": "senior_analyst", "description": "Senior security analyst" },
+      { "name": "analyst", "description": "Security analyst" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "loglens-web",
+      "name": "LogLens + SOAR",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:5173/*##http://localhost:5174/*"
+      },
+      "redirectUris": ["http://localhost:5173/*", "http://localhost:5174/*"],
+      "webOrigins": ["http://localhost:5173", "http://localhost:5174"],
+      "protocolMappers": [
+        {
+          "name": "tenant",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "tenant",
+            "claim.name": "tenant",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        },
+        {
+          "name": "soar-client",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "client",
+            "claim.name": "client",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        },
+        {
+          "name": "realm-roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "multivalued": "true",
+            "claim.name": "roles",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "pukar@example.com",
+      "email": "pukar@example.com",
+      "firstName": "Pukar",
+      "lastName": "Sharma",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": { "tenant": ["tenant_001"], "client": ["acme"] },
+      "credentials": [{ "type": "password", "value": "Password123!", "temporary": false }],
+      "realmRoles": ["super_admin"]
+    },
+    {
+      "username": "admin@acme.io",
+      "email": "admin@acme.io",
+      "firstName": "Amara",
+      "lastName": "Osei",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": { "tenant": ["tenant_001"], "client": ["acme"] },
+      "credentials": [{ "type": "password", "value": "Password123!", "temporary": false }],
+      "realmRoles": ["senior_analyst"]
+    },
+    {
+      "username": "analyst@acme.io",
+      "email": "analyst@acme.io",
+      "firstName": "Noah",
+      "lastName": "Kim",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": { "tenant": ["tenant_001"], "client": ["acme"] },
+      "credentials": [{ "type": "password", "value": "Password123!", "temporary": false }],
+      "realmRoles": ["analyst"]
+    },
+    {
+      "username": "viewer@acme.io",
+      "email": "viewer@acme.io",
+      "firstName": "Vera",
+      "lastName": "Lindqvist",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": { "tenant": ["tenant_001"], "client": ["acme"] },
+      "credentials": [{ "type": "password", "value": "Password123!", "temporary": false }],
+      "realmRoles": ["analyst"]
+    },
+    {
+      "username": "admin@soar.local",
+      "email": "admin@soar.local",
+      "firstName": "Avery",
+      "lastName": "Cole",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": { "tenant": ["tenant_001"], "client": ["acme"] },
+      "credentials": [{ "type": "password", "value": "SoarAdmin123!", "temporary": false }],
+      "realmRoles": ["super_admin"]
+    },
+    {
+      "username": "senior@soar.local",
+      "email": "senior@soar.local",
+      "firstName": "Jordan",
+      "lastName": "Blake",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": { "tenant": ["tenant_001"], "client": ["acme"] },
+      "credentials": [{ "type": "password", "value": "SoarSenior123!", "temporary": false }],
+      "realmRoles": ["senior_analyst"]
+    },
+    {
+      "username": "analyst@soar.local",
+      "email": "analyst@soar.local",
+      "firstName": "Pukar",
+      "lastName": "Sharma",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": { "tenant": ["tenant_001"], "client": ["acme"] },
+      "credentials": [{ "type": "password", "value": "SoarAnalyst123!", "temporary": false }],
+      "realmRoles": ["analyst"]
+    }
+  ]
+}
